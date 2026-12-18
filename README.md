@@ -1,12 +1,12 @@
 # Permanent Ink
 
-In the age of digital perfection, we often lose the messy, authentic process of thinking and writing. Every backspace erases not just letters, but the story of how an idea came to be.
+*Personally, I'm in the process of writing my own story, and I often find myself staring at a blank page after deleting the first few words too many times. It's easier to keep going when you're using physical notebooks, while writing digitally makes me overthink instead of just putting the story down.*
 
-This plugin turns your Obsidian editor into a canvas where thoughts layer upon each other. When you hit Backspace or Delete, words get crossed out instead of vanishing, creating a visible record of your mind at work.
+The main purpose of this plugin is that when you hit Backspace or Delete, words get crossed out instead of actually getting deleted, creating a visible record of your thought process.
 
-Picture this: you're writing and type "she walked nervously" but then change it to "she paced." With Permanent Ink, you get <code>she <del>walked nervously</del> paced</code>. So the evolution is preserved.
+Example: you're writing and type "she walked nervously" but then change it to "she paced." With Permanent Ink turned on, you get <code>she <del>walked nervously</del> paced</code>. So the evolution is preserved.
 
-This plugin was built on top of ideas from [jancbeck/obsidian-note-annotations](https://github.com/jancbeck/obsidian-note-annotations). What started as a few personal modifications grew into something different enough.
+This plugin was built on top of ideas from [jancbeck/obsidian-note-annotations](https://github.com/jancbeck/obsidian-note-annotations). It started as a few personal modifications but at one point it turned into something different enough.
 
 ---
 
@@ -14,7 +14,7 @@ This plugin was built on top of ideas from [jancbeck/obsidian-note-annotations](
 
 ### Restricted writing mode
 
-The main purpose of the plugin. When active (shown as **Permanent ink is on** in your status bar), the editor enforces a write-forward discipline:
+The main purpose. When active (shown as **Permanent ink is on** in your status bar):
 
 ![Backspace crosses a word out instead of deleting it, and the crossed-out word can take a comment](clips/backspace.gif)
 
@@ -61,7 +61,7 @@ The popup is draggable. You can also use keyboard shortcuts (`H` for highlight, 
 
 Click the quote icon in the ribbon to open a sidebar panel listing every highlight, strikethrough, and note in the current document.
 
-Cards sit right next to the text they belong to, like comments in Google Docs. Scroll the editor and the cards scroll along with it. Scroll the sidebar and the editor follows. When 2 annotations are close together, the cards stack instead of overlapping, so a busy paragraph pushes its cards a little further down.
+Cards sit right next to the text they correspond to, like comments in Google Docs. Scroll the editor and the cards scroll along with it. Scroll the sidebar and the editor also follows. When 2 annotations are close together, the cards stack instead of overlapping, so a paragraph with many annotations pushes its cards a little further down.
 
 Each card shows the annotated text, its type, and any attached comment. Clicking a card scrolls the editor to that annotation and briefly flashes a red outline around it. From the card you can:
 
@@ -74,7 +74,7 @@ The sidebar updates automatically as you edit. In reading view, the cards go bac
 
 ### Notes
 
-Sometimes a thought belongs in the middle of the text, but restricted mode won't let you insert anything there. Notes solve that. A note is pinned to a spot in your writing without changing the writing itself.
+Sometimes you want to stick a (digital) post-it note in the middle of the text, but restricted mode won't let you insert anything there. Notes is an attempt to solve that.
 
 ![Adding a note, writing it in its own tab, then reading it from the pin and from the sidebar](clips/note.gif)
 
@@ -89,17 +89,17 @@ Each note also gets a card in the sidebar, next to its pin.
 
 Notes live in a folder that belongs to the post. For a post called `A's journal`, that's `A's journal notes/`, with files named `Note 1`, `Note 2`, and so on. Each note carries a small `perink-note` property that ties it to its pin. Keep that property, but otherwise rename or move the note wherever you want, and the pin still finds it. If you rename or move the post, its notes folder moves along with it.
 
-By default, notes can be edited freely even with restricted mode on. They're asides, not part of the writing. If you'd rather keep them permanent too, turn on **Keep notes permanent** in the settings.
+By default, notes can be edited freely even with restricted mode on. To me they're asides, not part of the writing. If you'd rather keep them permanent too, turn on **Keep notes permanent** in the settings.
 
 ### Quad indentation
 
 A lightweight indentation system built for restricted mode. On the last line of the document, pressing `Tab` inserts a `$\quad$ ` block at the start of the line (rendered as indentation in the editor). Pressing Tab again adds another `\quad` to deepen it.
 
-In restricted mode, Backspace and arrow keys are aware of these blocks and skip over them cleanly rather than landing the cursor inside the LaTeX syntax.
+In restricted mode, Backspace and arrow keys are aware of these blocks and skip over them rather than landing the cursor inside the LaTeX syntax.
 
 ### Reading mode support
 
-Highlights and strikethroughs with comments render correctly in Obsidian's reading view. The color is applied as a background, and hovering over an annotated word shows the comment as a tooltip.
+Highlights and strikethroughs with comments should render correctly in Obsidian's reading view. The color is applied as a background, and hovering over an annotated word shows the comment as a tooltip.
 
 Note pins only show in the editor (for now). In reading view they're hidden, and the notes themselves stay in their own files.
 
@@ -118,15 +118,15 @@ Note pins only show in the editor (for now). In reading view they're hidden, and
 
 Open **Settings → Permanent Ink** to adjust:
 
-**Expand selection**: when enabled, highlight and strikethrough commands automatically expand the selection to cover complete words. This prevents broken markdown rendering from partial-word selections. Hold `Alt` while selecting to override this on the fly.
+**Expand selection**: when enabled, highlight and strikethrough commands automatically expand the selection to cover complete words. This prevents broken markdown rendering from selections that start or end in the middle of words. Hold `Alt` while selecting to override this on the fly.
 
 **Keep notes permanent**: when enabled, restricted mode also applies inside note files. When disabled (the default), notes can be edited freely while your posts stay permanent.
 
-**Highlighting color options**: a comma-separated list of [CSS color names](https://147colors.com) that appear in the color palette. Requires an app reload to take effect.
+**Highlighting color options**: a list (separated by commas) of [CSS color names](https://147colors.com) that appear in the color palette. Requires an app reload to take effect.
 
 ---
 
-## How Restricted Mode handles keys
+## Summary on how Restricted Mode handles keys
 
 | Key | Behavior |
 |---|---|
